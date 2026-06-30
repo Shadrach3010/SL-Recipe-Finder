@@ -1,0 +1,366 @@
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(247, 243, 235, 0.94), rgba(247, 243, 235, 1)),
+    radial-gradient(circle at top right, rgba(225, 185, 76, 0.22), transparent 32rem);
+}
+
+.hero {
+  min-height: 72vh;
+  display: flex;
+  align-items: end;
+  padding: clamp(2rem, 5vw, 5rem);
+  background-size: cover;
+  background-position: center;
+  color: #fffdf7;
+}
+
+.hero-content {
+  width: min(720px, 100%);
+  padding-bottom: clamp(1rem, 4vw, 3rem);
+}
+
+.eyebrow,
+.section-heading p {
+  margin: 0 0 0.5rem;
+  color: #b5d56a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 11vw, 7.8rem);
+  line-height: 0.9;
+}
+
+.hero-copy {
+  max-width: 620px;
+  margin: 1.25rem 0 0;
+  color: #f6ead3;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button,
+.vote-panel button,
+.submit-button,
+.recipe-row {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 800;
+}
+
+.button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.1rem;
+}
+
+.button.primary,
+.submit-button {
+  background: #e9b949;
+  color: #171c19;
+}
+
+.button.secondary {
+  border-color: rgba(255, 255, 255, 0.62);
+  color: #fff;
+}
+
+.toolbar,
+.workspace,
+.submission {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(10rem, 14rem) minmax(10rem, 14rem) auto;
+  gap: 0.8rem;
+  align-items: end;
+  padding: 1rem;
+  transform: translateY(-50%);
+  background: #fffdf8;
+  border: 1px solid #eadfcf;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(24, 33, 29, 0.12);
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: #496057;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  background: #fffefb;
+  color: #17211d;
+  padding: 0.75rem 0.85rem;
+}
+
+textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.api-state {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: #f0d7d1;
+  color: #793225;
+  font-size: 0.85rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.api-state[data-online="true"] {
+  background: #dcefc6;
+  color: #2c5d20;
+}
+
+.notice {
+  width: min(1180px, calc(100% - 2rem));
+  margin: -1.25rem auto 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #e9b949;
+  background: #fff9e8;
+  color: #5d4a19;
+  border-radius: 0 8px 8px 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding-bottom: 3rem;
+}
+
+.recipe-list,
+.recipe-detail,
+.submission {
+  background: #fffdf8;
+  border: 1px solid #eadfcf;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(24, 33, 29, 0.08);
+}
+
+.recipe-list {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.section-heading h2,
+.recipe-detail h2 {
+  margin: 0;
+  color: #17211d;
+}
+
+.recipe-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  text-align: left;
+  background: #f8f1e5;
+  color: #17211d;
+}
+
+.recipe-row[data-active="true"] {
+  background: #1e5b45;
+  color: #fffdf7;
+}
+
+.recipe-row strong,
+.recipe-row small {
+  display: block;
+}
+
+.recipe-row small {
+  margin-top: 0.25rem;
+  color: inherit;
+  opacity: 0.72;
+}
+
+.score {
+  align-self: start;
+  min-width: 2.35rem;
+  text-align: center;
+  border-radius: 999px;
+  background: rgba(233, 185, 73, 0.25);
+  padding: 0.25rem 0.5rem;
+}
+
+.recipe-detail {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.detail-topline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.detail-topline span {
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: #e8f0de;
+  color: #2f5f25;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 68ch;
+  color: #52675e;
+  font-size: 1.08rem;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.meta-grid div {
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: #f8f1e5;
+}
+
+.meta-grid span,
+.meta-grid strong {
+  display: block;
+}
+
+.meta-grid span {
+  color: #6d7b75;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.meta-grid strong {
+  margin-top: 0.25rem;
+}
+
+.detail-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1rem;
+}
+
+.detail-columns section {
+  min-width: 0;
+}
+
+.detail-columns h3 {
+  margin: 0 0 0.75rem;
+}
+
+.detail-columns li {
+  margin-bottom: 0.5rem;
+  color: #3f5049;
+}
+
+.vote-panel {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.vote-panel button {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+}
+
+.vote-panel button:first-child {
+  background: #1e5b45;
+  color: #fff;
+}
+
+.vote-panel button:last-child {
+  background: #b74333;
+  color: #fff;
+}
+
+.submission {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 3rem;
+}
+
+.submission form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.submission .wide,
+.submit-button {
+  grid-column: 1 / -1;
+}
+
+.submit-button {
+  min-height: 48px;
+  border: none;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: 68vh;
+    padding: 1.25rem;
+  }
+
+  .toolbar,
+  .workspace,
+  .submission form,
+  .detail-columns,
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    transform: none;
+    margin-top: 1rem;
+  }
+
+  .notice {
+    margin-top: 1rem;
+  }
+
+  .recipe-list {
+    position: static;
+  }
+}
